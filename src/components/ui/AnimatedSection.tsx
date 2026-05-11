@@ -1,29 +1,29 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import type { HTMLAttributes, ReactNode } from "react";
 
 /* ============================================================
    Shared fade-up animation variants (re-exported for reuse)
    ============================================================ */
-export const fadeUp = {
+export const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: (delay = 0) => ({
+  visible: (delay: number = 0) => ({
     opacity: 1,
     y: 0,
     transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay },
   }),
 };
 
-export const fadeIn = {
+export const fadeIn: Variants = {
   hidden: { opacity: 0 },
-  visible: (delay = 0) => ({
+  visible: (delay: number = 0) => ({
     opacity: 1,
     transition: { duration: 0.5, ease: "easeOut", delay },
   }),
 };
 
-export const staggerContainer = {
+export const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
@@ -49,10 +49,10 @@ export function AnimatedSection({
   className,
   ...props
 }: AnimatedSectionProps) {
+  const Component = motion[Tag as "div" | "section" | "article"] as React.ElementType;
+
   return (
-    <motion.section
-      // @ts-expect-error — motion accepts polymorphic "as" via forwardRef but types lag
-      as={Tag}
+    <Component
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
@@ -62,7 +62,7 @@ export function AnimatedSection({
       {...props}
     >
       {children}
-    </motion.section>
+    </Component>
   );
 }
 

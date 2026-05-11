@@ -3,6 +3,8 @@ import type { MetadataRoute } from "next";
 /* ============================================================
    Sitemap — generated at build time
    ============================================================ */
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://fluxxengine.com";
   const now = new Date();
